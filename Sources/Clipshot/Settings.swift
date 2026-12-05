@@ -7,14 +7,12 @@ enum Settings {
     private enum Key {
         static let includeWindowShadow = "includeWindowShadow"
         static let copyFileReference = "copyFileReference"
-        static let previewSeconds = "previewSeconds"
     }
 
     static func registerDefaults() {
         defaults.register(defaults: [
             Key.includeWindowShadow: false,
             Key.copyFileReference: true,
-            Key.previewSeconds: 8.0,
         ])
     }
 
@@ -30,11 +28,6 @@ enum Settings {
     static var copyFileReference: Bool {
         get { defaults.bool(forKey: Key.copyFileReference) }
         set { defaults.set(newValue, forKey: Key.copyFileReference) }
-    }
-
-    /// How long the preview stays up when the pointer isn't over it.
-    static var previewSeconds: Double {
-        defaults.double(forKey: Key.previewSeconds)
     }
 
     /// Where captures are written.

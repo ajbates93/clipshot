@@ -1,6 +1,6 @@
 # Clipshot
 
-Clipshot is a small menu-bar app for macOS for taking screenshots and screen recordings you can paste straight away. Every screenshot or recording goes straight onto the clipboard, and a small preview floats in the bottom-left corner with Copy, Show in Finder and Close buttons. You can click the thumbnail to open the capture, or drag it into any app as a file. Captures are saved in `~/Pictures/Clipshot`, and the last ten are listed under Recent Captures in the menu so you can copy them again.
+Clipshot is a small menu-bar app for macOS for taking screenshots and screen recordings you can paste straight away. Every screenshot or recording goes straight onto the clipboard, and a small preview appears in the bottom-left corner with Copy, Show in Finder and Close buttons. Previews stay until you act on them, and several captures stack up, newest at the bottom. You can click the thumbnail to open the capture, or drag it into any app as a file. Captures are saved in `~/Pictures/Clipshot`, and the last ten are listed under Recent Captures in the menu so you can copy them again.
 
 ## Shortcuts
 

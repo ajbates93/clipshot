@@ -8,6 +8,10 @@ import AppKit
 enum SelfTest {
     static func runIfRequested(recorder: Recorder) -> Bool {
         let args = CommandLine.arguments
+        if let index = args.firstIndex(of: "--selftest-stack"), index + 2 < args.count {
+            runStackTest(image: URL(fileURLWithPath: args[index + 1]), outputDir: URL(fileURLWithPath: args[index + 2]))
+            return true
+        }
         guard let index = args.firstIndex(of: "--selftest"), index + 1 < args.count else { return false }
         let logURL = URL(fileURLWithPath: args[index + 1])
         try? "".write(to: logURL, atomically: true, encoding: .utf8)
@@ -55,5 +59,28 @@ enum SelfTest {
             NSApp.terminate(nil)
         }
         return true
+    }
+
+    /// `--selftest-stack <image> <output dir>`: shows three previews of `image`, screenshots
+    /// the stack, dismisses the middle one, screenshots again, then quits.
+    private static func runStackTest(image: URL, outputDir: URL) {
+        func shoot(_ name: String) async {
+            let url = outputDir.appendingPathComponent(name)
+            _ = await withCheckedContinuation { cont in
+                Screenshot.take(.screen, to: url) { cont.resume(returning: $0) }
+            }
+        }
+        Task { @MainActor in
+            for label in ["First (oldest)", "Second", "Third (newest)"] {
+                PreviewPanel.show(for: image, status: label)
+                try? await Task.sleep(nanoseconds: 700_000_000)
+            }
+            try? await Task.sleep(nanoseconds: 600_000_000)
+            await shoot("stack-3.png")
+            PreviewPanel.dismissMiddleForTesting()
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            await shoot("stack-2.png")
+            NSApp.terminate(nil)
+        }
     }
 }

@@ -200,6 +200,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         recentItem.submenu = recentMenu
         menu.addItem(recentItem)
         menu.addItem(item("Open Captures Folder", #selector(openFolder)))
+        menu.addItem(item("Close All Previews", #selector(closeAllPreviews)))
         menu.addItem(.separator())
 
         shadowItem = item("Include Window Shadow", #selector(toggleShadow))
@@ -258,6 +259,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func clearRecents() { RecentCaptures.clear() }
+    @objc private func closeAllPreviews() { PreviewPanel.dismissAll() }
     @objc private func toggleShadow() { Settings.includeWindowShadow.toggle() }
     @objc private func toggleFileRef() { Settings.copyFileReference.toggle() }
 
