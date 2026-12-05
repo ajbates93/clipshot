@@ -1,6 +1,6 @@
 # Clipshot
 
-Clipshot is a small menu-bar app for macOS that replaces the "capture, then copy it" part of CleanShot X. Every screenshot or recording goes straight onto the clipboard, and a small preview floats in the bottom-left corner with Copy, Show in Finder and Close buttons. You can click the thumbnail to open the capture, or drag it into any app as a file. Captures are saved in `~/Pictures/Clipshot`, and the last ten are listed under Recent Captures in the menu so you can copy them again.
+Clipshot is a small menu-bar app for macOS for taking screenshots and screen recordings you can paste straight away. Every screenshot or recording goes straight onto the clipboard, and a small preview floats in the bottom-left corner with Copy, Show in Finder and Close buttons. You can click the thumbnail to open the capture, or drag it into any app as a file. Captures are saved in `~/Pictures/Clipshot`, and the last ten are listed under Recent Captures in the menu so you can copy them again.
 
 ## Shortcuts
 
@@ -50,3 +50,7 @@ To start Clipshot automatically, tick "Launch at Login" in the menu.
 ## Testing
 
 `open -n -W ~/Applications/Clipshot.app --args --selftest /tmp/clipshot-selftest.log` runs the non-interactive capture paths end to end: a whole-screen screenshot, a 2-second full-screen recording and a 2-second area recording. It logs the results and quits. Launch it with `open` so macOS checks Clipshot's Screen Recording permission rather than the terminal's.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
