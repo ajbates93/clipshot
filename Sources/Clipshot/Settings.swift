@@ -5,7 +5,6 @@ enum Settings {
     private static let defaults = UserDefaults.standard
 
     private enum Key {
-        static let startInWindowMode = "startInWindowMode"
         static let includeWindowShadow = "includeWindowShadow"
         static let copyFileReference = "copyFileReference"
         static let previewSeconds = "previewSeconds"
@@ -13,17 +12,10 @@ enum Settings {
 
     static func registerDefaults() {
         defaults.register(defaults: [
-            Key.startInWindowMode: true,
             Key.includeWindowShadow: false,
             Key.copyFileReference: true,
             Key.previewSeconds: 8.0,
         ])
-    }
-
-    /// Start the selector in window-picking mode (Space toggles to region, as with the system tool).
-    static var startInWindowMode: Bool {
-        get { defaults.bool(forKey: Key.startInWindowMode) }
-        set { defaults.set(newValue, forKey: Key.startInWindowMode) }
     }
 
     /// Keep the drop shadow around window captures.
@@ -46,8 +38,18 @@ enum Settings {
     }
 
     /// Where captures are written.
-    static var screenshotsFolder: URL {
+    static var capturesFolder: URL {
         let pictures = FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask)[0]
         return pictures.appendingPathComponent("Clipshot", isDirectory: true)
+    }
+
+    /// A fresh, timestamped file URL in the captures folder, e.g. "Screenshot 2026-12-05 at 21.12.35.png".
+    static func newCaptureURL(prefix: String, ext: String) -> URL {
+        let folder = capturesFolder
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
+        return folder.appendingPathComponent("\(prefix) \(formatter.string(from: Date())).\(ext)")
     }
 }

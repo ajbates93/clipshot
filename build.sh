@@ -10,8 +10,9 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 
 swiftc -O -swift-version 5 \
-    -target "$(uname -m)-apple-macos13.0" \
+    -target "$(uname -m)-apple-macos15.0" \
     -framework AppKit -framework Carbon -framework ServiceManagement \
+    -framework ScreenCaptureKit -framework AVFoundation -framework Vision \
     Sources/Clipshot/*.swift \
     -o "$APP/Contents/MacOS/Clipshot"
 

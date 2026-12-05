@@ -10,11 +10,12 @@ final class PreviewPanel: NSPanel {
     private var dismissTimer: Timer?
     private var isHovering = false
 
-    static func show(for url: URL, copied: Bool) {
+    /// Shows the preview for a capture. `thumbnail` defaults to the file itself (screenshots).
+    static func show(for url: URL, thumbnail: NSImage? = nil, status: String) {
         current?.dismiss(animated: false)
-        guard let image = NSImage(contentsOf: url) else { return }
+        guard let image = thumbnail ?? NSImage(contentsOf: url) else { return }
         let panel = PreviewPanel(fileURL: url, image: image)
-        panel.setStatus(copied ? "Copied to clipboard" : "Couldn't copy, try again")
+        panel.setStatus(status)
         current = panel
         panel.present()
     }
@@ -161,7 +162,7 @@ final class PreviewPanel: NSPanel {
     }
 
     @objc private func copyAgain() {
-        setStatus(Clipboard.copyImage(at: fileURL) ? "Copied to clipboard ✓" : "Couldn't copy")
+        setStatus(Clipboard.copy(fileURL) ? "Copied to clipboard ✓" : "Couldn't copy")
     }
 
     @objc private func revealInFinder() {
